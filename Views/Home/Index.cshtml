@@ -1,0 +1,329 @@
+﻿@{
+	ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<div class="container-fluid mt-4">
+
+		<!-- Hero Banner (optional but nice) -->
+		<div class="mb-5 text-center">
+			<h1 class="display-5 fw-bold">Welcome to PC_BuyNET</h1>
+			<p class="lead text-muted">High-quality computers, laptops and accessories at great prices</p>
+		</div>
+
+		<!-- PCs Section -->
+		<section class="mb-5">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h3 class="fw-bold">Bestsellers</h3>
+				<a asp-controller="Item" asp-action="Index" class="text-primary text-decoration-none">View all →</a>
+			</div>
+
+			<div class="horizontal-scroll">
+				<div class="d-flex gap-3 pb-3">
+					@* Example PC cards - repeat as needed *@
+					<div class="col-5 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://my-store.msi.com/cdn/shop/files/Cyborg-15-A13VX-rgb_1_b47f3697-efe5-43d4-b805-03bcbcb38817.png?v=1746417078" class="card-img-top item-img" alt="Gaming PC">
+								<div class="card-body">
+									<h5 class="card-title">Gaming Desktop Cobra</h5>
+									<p class="card-text text-muted small">RTX 4070 • Ryzen 7 • 32GB RAM</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$1,299.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.8
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://compx.ua/image/cache/catalog/products/411/321527d6-8b95-11ef-8f98-001b21ea407b-1400x1400.jpg" class="card-img-top item-img" alt="Gaming PC"
+								style="object-fit:contain">
+								<div class="card-body">
+									<h5 class="card-title">Instagram by CompX_648 </h5>
+									<p class="card-text text-muted small">(RTX 3070, Ryzen 5 3600, DDR4 32 Gb, SSD 1 TB)</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$1,130.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.8
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://compx.ua/image/cache/catalog/products/144/13fc4cac-2459-11f1-8fa4-001b21ea407b-1400x1400.jpg" class="card-img-top item-img" alt="Gaming PC">
+								<div class="card-body">
+									<h5 class="card-title">Pereverten</h5>
+									<p class="card-text text-muted small">GTX 1080 Ti 11 Gb, Ryzen 5 1600X, DDR4 16 Gb, SSD 512 Gb. HDD 1 Tb</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$900.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 3.5
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://content2.rozetka.com.ua/goods/images/big/525946530.jpg" class="card-img-top item-img" alt="Gaming PC">
+								<div class="card-body">
+									<h5 class="card-title">MSI GeForce RTX4070</h5>
+									<p class="card-text text-muted small">PCI-Express 4.0, 12 ГБ, GDDR6, 192 Bit, Boost - 2505 MHz, 3 x DisplayPort 1.4a, 1 x HDMI 2.1а, 8 pin, 200 W, 308 x 120 x 43 mm</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$800.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.1
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://optim.tildacdn.one/stor6232-6162-4637-a138-313865366538/-/format/webp/28555238.jpg.webp" class="card-img-top item-img" alt="Gaming PC"
+								style="object-fit:contain">
+								<div class="card-body">
+									<h5 class="card-title">Keychron M3 Mouse</h5>
+									<p class="card-text text-muted small">With a PixArt 3950 sensor, 30,000 DPI, up to 750 IPS, and a polling rate of up to 8,000 Hz, this mouse definitely won’t cause any lag.</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$80.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 3.9
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="1">
+								<img src="https://asset.msi.com/resize/image/global/product/product_1724207954ab05b1ca8782cf0f7ef39ef6ca9a7d56.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png" class="card-img-top item-img" alt="Gaming PC">
+								<div class="card-body">
+									<h5 class="card-title">MSI PRO 24.5-inch IPS (FHD) Gaming Office Monitor</h5>
+									<p class="card-text text-muted small">24.5-inch Broadened Display – Enjoy the upgraded canvas in the limited space.</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$82.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.8
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+					
+		</section>
+
+		<!-- Laptops Section -->
+		<section class="mb-5">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h3 class="fw-bold">Laptops</h3>
+				<a asp-controller="Item" asp-action="Index" class="text-primary text-decoration-none">View all →</a>
+			</div>
+
+			<div class="horizontal-scroll">
+				<div class="d-flex gap-3 pb-3">
+					
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="2">
+								<img src="https://my-store.msi.com/cdn/shop/files/Cyborg-15-A13VX-rgb_1_b47f3697-efe5-43d4-b805-03bcbcb38817.png?v=1746417078" class="card-img-top item-img" alt="Gaming Laptop">
+								<div class="card-body">
+									<h5 class="card-title">MSI Gaming Laptop</h5>
+									<p class="card-text text-muted small">RTX 4060 • i7 • 16GB RAM</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$1,425.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 5.0
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="2">
+								<img src="https://hp.widen.net/content/j3evgos0b0/png/j3evgos0b0.png?w=800&h=600&dpi=72&color=ffffff00" class="card-img-top item-img" alt="Gaming Laptop">
+								<div class="card-body">
+									<h5 class="card-title">HP Chromebook 14 Laptop</h5>
+									<p class="card-text text-muted small">Intel Celeron N4120, 4 GB RAM, 64 GB eMMC, 14" HD Display</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$140.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 5.0
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="2">
+								<img src="https://files.foxtrot.com.ua/PhotoNew/img_0_58_30771_0_1_qAnkz4.webp" class="card-img-top item-img" alt="Gaming Laptop">
+								<div class="card-body">
+									<h5 class="card-title">LENOVO Legion 5 15IAX10 Eclipse Black</h5>
+									<p class="card-text text-muted small">15.1" 2560 x 1600 OLED display, 165 Hz, glossy / Intel® Core™ Ultra 7 255HX 2.4 GHz / 32 GB RAM / 1 TB SSD</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$2,050.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.0
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="2">
+								<img src="https://cdn.comfy.ua/media/catalog/product/i/d/ideapad_slim_3_15irh10_ct2_05.jpg"
+								style="object-fit:contain" class="card-img-top item-img" alt="Gaming Laptop">
+								<div class="card-body">
+									<h5 class="card-title">Lenovo IdeaPad Slim 3 15IRH10 Luna Grey laptop</h5>
+									<p class="card-text text-muted small"></p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$680.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.0
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<!-- Add more laptop cards -->
+				</div>
+			</div>
+		</section>
+
+		<!-- Accessories Section -->
+		<section class="mb-5">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h3 class="fw-bold">Accessories</h3>
+				<a asp-controller="Item" asp-action="Index" class="text-primary text-decoration-none">View all →</a>
+			</div>
+
+			<div class="horizontal-scroll">
+				<div class="d-flex gap-3 pb-3">
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="3">
+								<img src="https://m.media-amazon.com/images/I/71LBvbVa95L._AC_UF894,1000_QL80_.jpg"
+								style="object-fit:contain" class="card-img-top item-img" alt="Keyboard">
+								<div class="card-body">
+									<h5 class="card-title">RGB Mechanical Keyboard</h5>
+									<p class="card-text text-muted small">RGB Backlit • Mechanical Switches</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$120.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.5
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="3">
+								<img src="https://optim.tildacdn.one/stor6232-6162-4637-a138-313865366538/-/format/webp/28555238.jpg.webp" class="card-img-top item-img"
+									 style="object-fit:contain" alt="Keyboard">
+								<div class="card-body">
+									<h5 class="card-title">Keychron M3 Mouse</h5>
+									<p class="card-text text-muted small">With a PixArt 3950 sensor, 30,000 DPI, up to 750 IPS, and a polling rate of up to 8,000 Hz</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$85.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.5
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="col-6 col-md-4 col-lg-3 col-xl-2 flex-shrink-0">
+						<div class="card h-100 shadow-sm item-card">
+							<a class="link-none" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="3">
+								<img src="https://cdn.sandberg.world/products/images/lg/126-43_lg.jpg" class="card-img-top item-img"
+									 style="object-fit:contain" alt="Keyboard">
+								<div class="card-body">
+									<h5 class="card-title">Sandberg Wireless Call Headse</h5>
+									<p class="card-text text-muted small">A wireless headset that can be used in a home office, at work, for studying, and more. The microphone is mounted on a flexible arm</p>
+									<p class="card-text">
+										<strong>Price:</strong>
+										<span class="text-success fw-bold">$30.00</span>
+									</p>
+									<p class="card-text">
+										<strong>Rating:</strong> 4.5
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+					<!-- Add more accessories cards -->
+				</div>
+			</div>
+		</section>
+
+	 </div>
+	@section Scripts {
+		@* <script>
+			// Optional smooth scrolling for mobile
+			document.querySelectorAll('.horizontal-scroll').forEach(scrollContainer => {
+				scrollContainer.addEventListener('wheel', (evt) => {
+					if (evt.deltaY !== 0) {
+						evt.preventDefault();
+						scrollContainer.scrollLeft += evt.deltaY * 1.5;
+					}
+				}, { passive: false });
+			});
+		</script> *@
+	}
+</body>
+</html>
+

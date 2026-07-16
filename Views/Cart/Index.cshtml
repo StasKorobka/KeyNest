@@ -1,0 +1,185 @@
+﻿@model Cart
+@using KeyNest.Models
+@using KeyNest.Models.Extentions
+@using Microsoft.AspNetCore.Antiforgery
+@{
+	ViewData["Title"] = "Your Cart";
+
+	decimal totalPrice = 0;
+	@if (User.Identity.IsAuthenticated) 
+	{
+		totalPrice = Model.CartItems.Sum(ci => ci.TotalPrice);
+	}
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+@if (Model.CartItems.Count == 0)
+{
+	<h4>Your cart is empty.</h4>
+}
+else
+{
+	@* <table class="table">
+		<thead>
+			<tr>
+				<th>Item</th>
+				<th>Price</th>
+				<th>Quantity</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+						
+			@foreach (var item in Model.CartItems)
+			{
+				<tr>
+					<td>@item.Item.Name</td>
+					<td>
+						@if(item.Item.Discount > 0)
+						{
+							<span class="fw-bold">  @item.Item.DiscountedPrice.FormatAsUSD()</span>
+								<sub><del>@item.Item.Price.FormatAsUSD()</del></sub>
+							<span> (-@item.Item.Discount%)</span>
+						}
+						else
+						{
+							<span class="fw-bold">@item.Item.Price.FormatAsUSD()</span>
+						}
+					</td>
+					<td>@item.Quantity</td>
+					<td colspan="2">
+						<form method="post" asp-controller="Cart" asp-action="Delete" 
+							 	asp-route-cartItemId="@item.Id"> 
+							<input type="hidden" name="itemId" value="@item.Id" /> 
+							<button type="submit" class="btn btn-danger">Remove</button> 
+						</form>
+							
+					</td>
+				</tr>
+
+			}
+		</tbody>
+	</table> *@
+		<table class="table" id="cartTable">
+			<thead>
+				<tr>
+					<th class="sortable" data-col="0" style="cursor: pointer; user-select: none;">
+						Item <i class="bi bi-arrow-down-up sort-icon"></i>
+					</th>
+					<th class="sortable" data-col="1" style="cursor: pointer; user-select: none;">
+						Price <i class="bi bi-arrow-down-up sort-icon"></i>
+					</th>
+					<th class="sortable" data-col="2" style="cursor: pointer; user-select: none;">
+						Quantity <i class="bi bi-arrow-down-up sort-icon"></i>
+					</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model.CartItems)
+				{
+					<tr>
+						<!-- Item - string sort -->
+						<td data-sort-value="@item.Item.Name.ToLower()">@item.Item.Name</td>
+
+						<!-- Price - numeric sort (uses discounted price when available) -->
+						<td data-sort-value="@(item.Item.Discount > 0 ? item.Item.DiscountedPrice : item.Item.Price)">
+							@if (item.Item.Discount > 0)
+							{
+								<span class="fw-bold">@item.Item.DiscountedPrice.FormatAsUSD()</span>
+								<sub><del>@item.Item.Price.FormatAsUSD()</del></sub>
+								<span>(-@item.Item.Discount%)</span>
+							}
+							else
+							{
+								<span class="fw-bold">@item.Item.Price.FormatAsUSD()</span>
+							}
+						</td>
+
+						<!-- Quantity - numeric sort -->
+						<td data-sort-value="@item.Quantity">@item.Quantity</td>
+
+						<td colspan="2">
+							<form method="post" asp-controller="Cart" asp-action="Delete" asp-route-cartItemId="@item.Id">
+								<input type="hidden" name="itemId" value="@item.Id" />
+								<button type="submit" class="btn btn-danger">Remove</button>
+							</form>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+
+
+	<div class="text-md-start ">
+			Total price: <span class="text-success fw-bold"> @totalPrice.FormatAsUSD() </span>
+	</div>
+
+	<a class="btn btn-success btn-order-now" asp-controller="Order" asp-action="Index">
+		<i class="bi bi-bag"></i> Order now
+	</a>
+}
+	@section Scripts {
+		<script>
+			function sortCartTable(colIndex) {
+				const table = document.getElementById('cartTable');
+				const tbody = table.querySelector('tbody');
+				const rows = Array.from(tbody.querySelectorAll('tr'));
+
+				const isNumeric = colIndex === 1 || colIndex === 2;   // Price & Quantity
+
+				rows.sort((rowA, rowB) => {
+					const valA = rowA.querySelectorAll('td')[colIndex].dataset.sortValue;
+					const valB = rowB.querySelectorAll('td')[colIndex].dataset.sortValue;
+
+					if (isNumeric) {
+						return parseFloat(valA) - parseFloat(valB);
+					}
+					return valA.localeCompare(valB);
+				});
+
+				// Toggle asc / desc
+				const header = table.querySelector(`th[data-col="${colIndex}"]`);
+				let direction = header.dataset.direction || 'asc';
+				direction = direction === 'asc' ? 'desc' : 'asc';
+				header.dataset.direction = direction;
+
+				if (direction === 'desc') rows.reverse();
+
+				// Update all icons
+				table.querySelectorAll('.sort-icon').forEach(icon => {
+					icon.className = 'bi bi-arrow-down-up sort-icon';
+				});
+
+				// Set correct icon on clicked header
+				const icon = header.querySelector('.sort-icon');
+				icon.className = direction === 'asc'
+					? 'bi bi-arrow-up sort-icon'
+					: 'bi bi-arrow-down sort-icon';
+
+				// Rebuild table
+				rows.forEach(row => tbody.appendChild(row));
+			}
+
+			// Attach clicks
+			document.addEventListener('DOMContentLoaded', () => {
+				document.querySelectorAll('#cartTable th.sortable').forEach(header => {
+					header.addEventListener('click', () => {
+						const col = parseInt(header.dataset.col);
+						sortCartTable(col);
+					});
+				});
+			});
+		</script>
+	}
+</body>
+</html>

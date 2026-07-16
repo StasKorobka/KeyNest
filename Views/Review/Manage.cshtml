@@ -1,0 +1,67 @@
+﻿@model List<Review>
+@using System.Globalization
+@{
+	ViewData["Title"] = "Manage Reviews";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<table class="table table-bordered table-full-width">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Item name</th>
+				<th>User email</th>
+				<th>Rating</th>
+				<th>Comment</th>
+				<th>Creation date</th>
+				<th>Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var review in Model)
+			{
+				<tr id="row-@review.Id">
+					<td>@review.Id</td>
+					<td>@review.Item.Name</td>
+					<td>@review.UserEmail</td>
+					<td>@review.Rating</td>
+					<td>@review.Comment</td>
+					<td>@review.CreatingDate.ToString("f", CultureInfo.InvariantCulture)</td>
+					<td>
+						<a class="btn btn-danger delete-review-btn" data-review-id="@review.Id">
+							<i class="bi bi-trash"></i> Delete
+						</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	<div class="d-flex flex-wrap gap-2 align-items-center">
+		
+		<form action="ExportDataToExcel" method="post" class="d-inline">
+			<button type="submit" class="btn btn-primary">
+				<i class="bi bi-file-earmark-excel"></i> Export to Excel
+			</button>
+		</form>
+
+		<a asp-controller="Admin" asp-action="Manage" class="btn btn-secondary">
+			<i class="bi bi-arrow-left"></i> Back
+		</a>
+
+	</div>
+
+	@section Scripts {
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script src="~/js/Admin.js" asp-append-version="true"></script>
+	}
+</body>
+</html>

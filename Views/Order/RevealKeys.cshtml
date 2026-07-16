@@ -1,0 +1,110 @@
+﻿@model List<CartItem>
+@using KeyNest.Models;
+@{
+	ViewData["Title"] = "Revealing keys";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-lg-8 col-xl-7">
+
+				<!-- Success Header -->
+				<div class="text-center mb-5">
+					<i class="bi bi-check-circle-fill text-success" style="font-size: 4.5rem;"></i>
+					<h1 class="mt-3 fw-bold text-success">Thanks for the purchase!</h1>
+					<p class="lead text-muted">Your keys have been sent to your email and are also displayed below.</p>
+				</div>
+
+				<h4 class="mb-4">Your activation keys</h4>
+
+				@foreach (var item in Model)
+				{
+					<div class="card mb-4 shadow-sm border-0">
+						<div class="card-body">
+							<div class="d-flex align-items-start">
+								<!-- Image -->
+								<img src="@item.Item.ImageUrl"
+									 alt="@item.Item.Name"
+									 class="me-4 rounded"
+									 style="width: 80px; height: 80px; object-fit: contain;">
+
+								<!-- Info -->
+								<div class="flex-grow-1">
+									<h5 class="card-title mb-2">@item.Item.Name</h5>
+									<p class="text-muted mb-1">@item.Item.Developer</p>
+
+									<!-- Key -->
+									<div class="mt-3">
+										<small class="text-muted">Activation Key</small>
+										<div class="input-group">
+											<input type="text"
+												   id="key-@item.Id"
+												   class="form-control bg-light font-monospace"
+												   value="@item.Item.Key"
+												   readonly>
+											<button class="btn btn-outline-primary copy-btn"
+													data-key-id="key-@item.Id"
+													type="button">
+												<i class="bi bi-clipboard"></i> Copy
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				}
+
+				<hr class="my-5">
+
+				<!-- Help Link -->
+				<div class="text-center">
+					<a href="#" class="text-muted text-decoration-underline">
+						Having trouble activating the keys?
+					</a>
+				</div>
+
+				<div class="text-center mt-5">
+					<a asp-controller="Order" asp-action="RedirectToHome" class="btn btn-primary btn-lg px-5">
+						Return to Store
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<br />
+	<script>
+		document.querySelectorAll('.copy-btn').forEach(btn => {
+			btn.addEventListener('click', function () {
+				const input = document.getElementById(this.dataset.keyId);
+				input.select();
+				document.execCommand('copy');
+
+				// Зміна тексту кнопки
+				const originalText = this.innerHTML;
+				this.innerHTML = '<i class="bi bi-check"></i> Copied!';
+				this.classList.add('btn-success');
+				this.classList.remove('btn-outline-primary');
+
+				setTimeout(() => {
+					this.innerHTML = originalText;
+					this.classList.remove('btn-success');
+					this.classList.add('btn-outline-primary');
+				}, 2000);
+			});
+		});
+	</script>
+
+</body>
+</html>

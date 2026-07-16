@@ -1,0 +1,88 @@
+﻿@using KeyNest.Models
+@using KeyNest.Models.Extentions
+@model List<Item>
+
+@{
+	ViewData["Title"] = "Items manager";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+
+	<table class="table table-bordered table-full-width">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Description</th>
+				<th>Genres</th>
+				<th class="price-column">Price</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach(var item in Model){
+				<tr id="row-@item.Id">
+					<td>@item.Id</td>
+					<td>
+						<a class="" asp-controller="Item" asp-action="ViewItem" asp-route-itemID="@item.Id">
+							@item.Name
+						</a>
+					</td>
+					<td>@item.Description</td>
+					<td>
+						@foreach(Genre genre in item.Genres)
+						{
+							<span>@genre.Name </span>
+						}
+						
+					</td>
+					<td>@item.Price.FormatAsUSD()</td>
+					<td class="action-cell">
+						<div class="button-container">
+							<a asp-controller="Item" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">
+								<i class="bi bi-pencil-square"></i> Edit
+							</a>
+							<a class="btn btn-outline-danger delete-btn" data-id="@item.Id">
+								<i class="bi bi-trash"></i> Delete
+							</a>
+						</div>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>	
+	<div class="d-flex flex-wrap gap-2 align-items-center">
+
+		<a class="btn btn-primary" asp-controller="Item" asp-action="Create">
+			<i class="bi bi-plus"></i> Add New Item
+		</a>
+
+		<form action="ExportDataToExcel" method="post" class="d-inline">
+			<button type="submit" class="btn btn-primary">
+				<i class="bi bi-file-earmark-excel"></i> Export to Excel
+			</button>
+		</form>
+
+		<a asp-controller="Admin" asp-action="Manage" class="btn btn-secondary">
+			<i class="bi bi-arrow-left"></i> Back
+		</a>
+
+	</div>
+	<br />
+</body>
+</html> 
+@section Scripts {
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="~/js/Admin.js"></script>
+}
+
+

@@ -1,0 +1,26 @@
+﻿@{
+	ViewData["Title"] = "Manage Items";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<br />
+	<h3 class="text-center">Manage:</h3>
+	<br />
+	<div class="manage-buttons">
+		<a class="btn btn-primary custom-btn-bg" asp-controller="Item" asp-action="Manage">Items</a>
+		<a class="btn btn-primary custom-btn-bg" asp-controller="Genre" asp-action="Manage">Categories</a>
+		<a class="btn btn-primary custom-btn-bg" asp-controller="Review" asp-action="Manage">Reviews</a>
+		<a class="btn btn-primary custom-btn-bg" asp-controller="Admin" asp-action="ManageUsers">Users</a>
+	</div>
+	<br />
+</body>
+</html>

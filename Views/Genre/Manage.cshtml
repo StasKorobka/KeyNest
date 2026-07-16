@@ -1,0 +1,65 @@
+﻿@model List<Genre>
+
+@{
+	ViewData["Title"] = "Manage Categories";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<table class="table table-bordered table-full-width">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Number of items</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var genre in Model)
+			{
+				<tr id="row-@genre.Id">
+					<td>@genre.Id</td>
+					<td>@genre.Name</td>
+					<td>@genre.Items.Count</td>
+					<td class="text-center">
+						<a class="btn btn-danger delete-genre-btn" data-genre-id="@genre.Id">
+							<i class="bi bi-trash"></i> Delete
+						</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	<div class="d-flex flex-wrap gap-2 align-items-center">
+
+		<a class="btn btn-primary" asp-controller="Genre" asp-action="Create">
+			<i class="bi bi-plus"></i> Add New Genre
+		</a>
+
+		<form  action="ExportDataToExcel" method="post" class="d-inline">
+			<button type="submit" class="btn btn-primary">
+				<i class="bi bi-file-earmark-excel"></i> Export to Excel
+			</button>
+		</form>
+
+		<a asp-controller="Admin" asp-action="Manage" class="btn btn-secondary">
+			<i class="bi bi-arrow-left"></i> Back
+		</a>
+
+	</div>
+
+@section Scripts {
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="~/js/Admin.js" asp-append-version="true"></script>
+}
+</body>
+</html>

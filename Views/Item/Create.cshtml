@@ -1,0 +1,157 @@
+﻿@using KeyNest.Models
+@model Item
+@{
+	ViewData["Title"] = "Add New Item";
+	var genres = ViewBag.Genres as SelectList;
+	var allGenres = ViewBag.AllGenres as List<Genre>;           // всі жанри
+	var selectedIds = ViewBag.SelectedGenreIds as List<int> ?? new List<int>();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+<body>
+	<div class="container mt-4">
+		<h2>Add New Item</h2>
+		<hr />
+
+		<form asp-action="Create" method="post">
+
+			<div class="mb-3">
+				<label asp-for="Name" class="form-label"></label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Description" class="form-label"></label>
+				<textarea asp-for="Description" class="form-control" rows="5"></textarea>
+				<span asp-validation-for="Description" class="text-danger"></span>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label asp-for="Price" class="form-label"></label>
+					<input asp-for="Price" class="form-control" type="number" step="0.01" />
+					<span asp-validation-for="Price" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-6 mb-3">
+					<label asp-for="Discount" class="form-label">Discount (%)</label>
+					<input asp-for="Discount" class="form-control" type="number" min="0" max="99" />
+					<span asp-validation-for="Discount" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label asp-for="Developer" class="form-label">Developer</label>
+					<input asp-for="Developer" class="form-control" />
+				</div>
+				<div class="col-md-6 mb-3">
+					<label asp-for="Publisher" class="form-label">Publisher</label>
+					<input asp-for="Publisher" class="form-control" />
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label asp-for="ReleaseDate" class="form-label">Release dateрелізу</label>
+					<input asp-for="ReleaseDate" class="form-control" type="date" />
+				</div>
+				<div class="col-md-6 mb-3">
+					<label asp-for="Key" class="form-label">Game key</label>
+					<input asp-for="Key" class="form-control" />
+				</div>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="ImageUrl" class="form-label">Image URL</label>
+				<input asp-for="ImageUrl" class="form-control" />
+				<span asp-validation-for="ImageUrl" class="text-danger"></span>
+			</div>
+
+			<!-- Жанри через чекбокси -->
+			<div class="mb-4">
+				<label class="form-label fw-bold">Genres</label>
+				<div class="row g-2">
+					@if (allGenres != null)
+					{
+						for (int i = 0; i < allGenres.Count; i++)
+						{
+							var genre = allGenres[i];
+							bool isChecked = selectedIds.Contains(genre.Id);
+
+							<div class="col-md-4 col-sm-6">
+								<div class="form-check">
+									<input type="checkbox"
+										   class="form-check-input"
+										   id="genre@(genre.Id)"
+										   name="SelectedGenreIds"
+										   value="@genre.Id"
+										   @(isChecked ? "checked" : "") />
+									<label class="form-check-label" for="genre@(genre.Id)">
+										@genre.Name
+									</label>
+								</div>
+							</div>
+						}
+					}
+				</div>
+			</div>
+
+			<!-- ==================== Мови ==================== -->
+			<div class="mb-4">
+				<label class="form-label fw-bold">Supported languages</label>
+				<div class="row g-2">
+					@{
+						var availableLanguages = new List<string>
+										{
+										"English", "Russian", "Ukrainian", "German", "French",
+										"Spanish", "Italian", "Polish", "Portuguese", "Japanese",
+										"Chinese (Simplified)", "Korean"
+										};
+					}
+
+					@for (int i = 0; i < availableLanguages.Count; i++)
+					{
+						var lang = availableLanguages[i];
+						<div class="col-md-4 col-sm-6">
+							<div class="form-check">
+								<input type="checkbox"
+									   class="form-check-input"
+									   id="lang_@i"
+									   name="SelectedLanguages"
+									   value="@lang" />
+								<label class="form-check-label" for="lang_@i">
+									@lang
+								</label>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+
+			<button type="submit" class="btn btn-success btn-lg">
+				<i class="bi bi-plus-circle"></i> Add game
+			</button>
+			<a asp-action="Manage" class="btn btn-secondary btn-lg">Back</a>
+		</form>
+	</div>
+	<br />
+
+	@section Scripts {
+		@{
+			await Html.RenderPartialAsync("_ValidationScriptsPartial");
+		}
+	}
+</body>
+</html>
+
+
