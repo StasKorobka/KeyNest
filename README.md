@@ -19,26 +19,26 @@ The Items feature allows users to browse a catalog of PC-related products displa
 
 ### Account
 
-PC-BuyNET uses ASP.NET Core Identity for secure account management, allowing users to register, log in, and manage their profiles. Authenticated users can access personalized features like adding items to their wishlist, submitting reviews, and managing their cart. 
+KeyNest uses ASP.NET Core Identity for secure account management, allowing users to register, log in, and manage their profiles. Authenticated users can access personalized features like adding items to their wishlist, submitting reviews, and managing their cart. 
 ##### Admins
-Admins, identified by the “Admin” role, have exclusive access to category management (`Category/Index`), where they can manage categories. Authentication is enforced with `[Authorize]` attributes, ensuring only logged-in users can perform sensitive actions, and anti-forgery tokens secure AJAX requests. The account system integrates seamlessly with the UI, providing a smooth and secure user experience.
+Admins, identified by the ï¿½Adminï¿½ role, have exclusive access to category management (`Category/Index`), where they can manage categories. Authentication is enforced with `[Authorize]` attributes, ensuring only logged-in users can perform sensitive actions, and anti-forgery tokens secure AJAX requests. The account system integrates seamlessly with the UI, providing a smooth and secure user experience.
 
 ### logging
 
-Logging in PC-BuyNET is implemented using ASP.NET Core’s built-in `ILogger<T>` interface, injected into services like `ReviewService`, `CategoryService`, and `WishlistService` for consistent error tracking and debugging. Logs are output to the console and can be extended to other providers (e.g., file, Application Insights) via configuration in `Program.cs`. 
+Logging in KeyNest is implemented using ASP.NET Coreï¿½s built-in `ILogger<T>` interface, injected into services like `ReviewService`, `CategoryService`, and `WishlistService` for consistent error tracking and debugging. Logs are output to the console and can be extended to other providers (e.g., file, Application Insights) via configuration in `Program.cs`. 
 
 *Example*
 
 When user adds item to the cart, following logging message is displayed in the console :
 
-    info: PC_BuyNET.Data.Services.LoggingService[0]
+    info: KeyNest.Data.Services.LoggingService[0]
     Added item 1 to cart for user 6afde60d-7401-4df0-9016-912c1294ce0d.
   
    Or if an error occurs: 
    
-    fail: PC_BuyNET.Data.Services.LoggingService[0]
+    fail: KeyNest.Data.Services.LoggingService[0]
     Item with ID 88 not found.
 
-### Unit testing
+
 
 
