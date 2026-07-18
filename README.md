@@ -12,7 +12,6 @@ This is a simple ASP.NET MVC WEB application
 
 ## DB Diagram
 ![Database diagram](/Assets/DbDiagram.png)
-For better view go to this [link](https://dbdesigner.page.link/78cpFF8AXcjtgMNB6)
 ## Features
 ### Items
 The Items feature allows users to browse a catalog of  games displayed in a  grid, with each item presented in a card showing its name, price, genres, average rating, and image. Users can filter items using a sidebar with category selection, a price range slider, and price sorting options (ascending/descending).  AJAX-powered buttons enable adding items to the cart or wishlist without page reloads, and clicking an item navigates to a details page (`Item/ViewItem`) where users can view full descriptions and submit reviews.
